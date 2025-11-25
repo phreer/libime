@@ -75,10 +75,6 @@ int main(int argc, char *argv[]) {
             if (c.cursor() < c.size()) {
                 c.setCursor(c.cursor() + 1);
             }
-        } else if (word.size() == 1 &&
-                   (('a' <= word[0] && word[0] <= 'z') ||
-                    (!c.userInput().empty() && word[0] == '\''))) {
-            c.type(word);
         } else if (word.size() == 1 && ('0' <= word[0] && word[0] <= '9')) {
             size_t idx;
             if (word[0] == '0') {
@@ -93,6 +89,13 @@ int main(int argc, char *argv[]) {
             printAll = true;
         } else if (word == "quit") {
             break;
+        } else {
+            for (char ch : word) {
+                if (('a' <= ch && ch <= 'z') ||
+                    (!c.userInput().empty() && ch == '\'')) {
+                    c.type(std::string(1, ch));
+                }
+            }
         }
         if (c.selected()) {
             std::cout << "COMMIT:   " << c.preedit() << std::endl;
