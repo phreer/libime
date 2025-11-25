@@ -54,5 +54,8 @@ target_link_libraries(testusermodel LibIME::Core)
 add_executable(testpinyinime testpinyinime.cpp)
 target_link_libraries(testpinyinime LibIME::Pinyin)
 
+add_executable(testpinyinime_batch testpinyinime_batch.cpp)
+target_link_libraries(testpinyinime_batch LibIME::Pinyin)
+
 add_executable(testtableime testtableime.cpp)
 target_link_libraries(testtableime LibIME::Table)
